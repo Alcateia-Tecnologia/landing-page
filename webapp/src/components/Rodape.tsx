@@ -17,9 +17,9 @@ export default function Rodape() {
 
         <nav className="rodape-coluna" aria-label="Navegação do rodapé">
           <p className="rotulo">Navegar</p>
-          <a href="/#produtos">Trabalhos</a>
-          <a href="/#empresa">A empresa</a>
-          <a href="/#metodo">Método</a>
+          <a href="/#servicos">Serviços</a>
+          <a href="/#produtos">Produtos</a>
+          <a href="/#metodo">Como funciona</a>
           <a href="/#contato">Contato</a>
           <Link to="/khrawk">KHRAWK Conteúdos</Link>
         </nav>
@@ -28,7 +28,7 @@ export default function Rodape() {
           <p className="rotulo">Projetos</p>
           <Link to="/projetos/velo">Velo</Link>
           <Link to="/projetos/sos-maringa">SOS Maringá</Link>
-          <Link to="/projetos/auduo">AuDuo</Link>
+          <a href="https://bertalhajoias.pages.dev/" target="_blank" rel="noreferrer">Bertalha Semijoias</a>
         </nav>
 
         <div className="rodape-coluna">

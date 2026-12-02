@@ -67,7 +67,7 @@ Dependencias centrais:
 
 Regras que sustentam o visual e devem ser respeitadas em qualquer alteracao:
 
-- Paleta estritamente preto e branco. Nenhuma cor de destaque, nenhum gradiente, nenhum `backdrop-filter`, nenhuma sombra colorida.
+- Paleta preto e osso com **um único acento**: âmbar `--ambar` `#f0a43a` (definido em `styles/Home.css`), reservado para o botão principal, o destaque do título e as setas de ação. Nenhum gradiente, nenhum `backdrop-filter`, nenhuma sombra colorida. (Mudança de 02/12/2026: a home ficou monocromática demais.)
 - Tokens em `:root` dentro de `webapp/src/styles/App.css`:
   - `--preto` `#000000`, `--osso` `#f2efe9`
   - opacidades derivadas: `--osso-70`, `--osso-45`, `--osso-25`
@@ -107,7 +107,12 @@ Regras que devem ser mantidas em qualquer alteracao:
   inline no `index.html` antes da primeira pintura. **Sem JS a classe nunca
   entra e a pagina renderiza inteira.** Nao mover esse estado para o CSS base.
 
-## 5) Front-end atual
+## 4.1) Home reestruturada em 02/12/2026
+
+Ordem das seções: Hero (promessa + 3 números) → Serviços (site que traz cliente, sistema sob medida, integração) → No ar (Velo em destaque com recursos, SOS Maringá com telas, Bertalha Semijoias como case) → Piloto de climatização (PMOC) → Como funciona (conversa, proposta, no ar) → Contato.
+Saíram da home: AuDuo (arquivado), Gestão de Aluguel e PowerTrain (só ideias). A rota `/projetos/auduo` continua existindo para não quebrar link antigo, mas não é mais linkada.
+
+## 5) Front-end atual (descrição anterior, parcialmente substituída pela 4.1)
 
 ### Rotas (`webapp/src/pages/main.tsx`)
 

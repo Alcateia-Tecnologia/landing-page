@@ -215,9 +215,9 @@ export default function VeloPage() {
               <a href="/#contato" className="botao">
                 <span>Falar com a Khrawk Labs</span>
               </a>
-              <Link to="/projetos/auduo" className="botao botao-vazado">
-                <span>Próximo produto →</span>
-              </Link>
+              <a href="https://velogestao.com.br" target="_blank" rel="noreferrer" className="botao botao-vazado">
+                <span>Testar 15 dias grátis →</span>
+              </a>
             </div>
           </div>
         </section>

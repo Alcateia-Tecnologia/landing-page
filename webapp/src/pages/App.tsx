@@ -3,44 +3,50 @@ import NavMenu from "../components/NavMenu";
 import Rodape from "../components/Rodape";
 import { useRevelar } from "../hooks/useRevelar";
 import "../styles/App.css";
-
-const STACK = [
-  ".NET / C#",
-  "React",
-  "TypeScript",
-  "PostgreSQL",
-  "React Native",
-  "Docker",
-  "CI/CD",
-  "Entity Framework",
-  "Railway",
-];
+import "../styles/Home.css";
 
 const WHATSAPP = "https://wa.me/5544999035478?text=";
+const wpp = (texto: string) => WHATSAPP + encodeURIComponent(texto);
 
-const WHATSAPP_CONTATO =
-  WHATSAPP +
-  encodeURIComponent(
-    "Olá! Vim pelo site da Khrawk Labs e gostaria de conversar sobre um projeto.",
-  );
+const WHATSAPP_CONTATO = wpp(
+  "Olá! Vim pelo site da Khrawk Labs e quero conversar sobre um projeto.",
+);
+const WHATSAPP_SITE = wpp(
+  "Olá! Vim pelo site da Khrawk Labs e quero um site que traga clientes para o meu WhatsApp.",
+);
+const WHATSAPP_SISTEMA = wpp(
+  "Olá! Vim pelo site da Khrawk Labs e quero um orçamento de sistema sob medida.",
+);
+const WHATSAPP_MANUTENCAO = wpp(
+  "Olá! Presto manutenção em campo e quero participar do piloto da plataforma de PMOC.",
+);
 
-const WHATSAPP_SOB_MEDIDA =
-  WHATSAPP +
-  encodeURIComponent(
-    "Olá! Vim pelo site da Khrawk Labs e gostaria de um orçamento para um sistema ou site sob medida.",
-  );
-
-const WHATSAPP_MANUTENCAO =
-  WHATSAPP +
-  encodeURIComponent(
-    "Olá! Presto manutenção em campo e me interessei pela plataforma de PMOC que vocês estão construindo.",
-  );
-
-const WHATSAPP_ALUGUEL =
-  WHATSAPP +
-  encodeURIComponent(
-    "Olá! Tenho imóveis para alugar e me interessei pelo sistema de gestão de aluguel que vocês estão estudando.",
-  );
+const SERVICOS = [
+  {
+    num: "01",
+    titulo: "Site que traz cliente",
+    texto:
+      "Página rápida, Google Meu Negócio arrumado e botão direto para o seu WhatsApp. Você vê quantos contatos chegaram por ela.",
+    acao: "Quero um site",
+    href: WHATSAPP_SITE,
+  },
+  {
+    num: "02",
+    titulo: "Sistema sob medida",
+    texto:
+      "Controle de pedidos, estoque, agenda ou financeiro do jeito que a sua empresa trabalha. Escopo, preço e prazo fechados antes de começar.",
+    acao: "Pedir orçamento",
+    href: WHATSAPP_SISTEMA,
+  },
+  {
+    num: "03",
+    titulo: "Integração e automação",
+    texto:
+      "Seus sistemas conversando entre si: API, planilha, WhatsApp e cobrança. Menos digitação repetida, menos erro.",
+    acao: "Conversar",
+    href: WHATSAPP_CONTATO,
+  },
+];
 
 export default function App() {
   useRevelar();
@@ -50,7 +56,7 @@ export default function App() {
       <NavMenu />
 
       <main>
-        <header className="hero">
+        <header className="hero home-hero">
           <div className="container">
             <div className="hero-topo">
               <p className="rotulo">Khrawk Labs</p>
@@ -58,327 +64,205 @@ export default function App() {
               <p className="rotulo">Maringá · PR</p>
             </div>
 
-            <div className="hero-titulo">
+            <div className="home-hero-grade">
+              <div>
+                <h1 className="home-titulo">
+                  Software que <span className="destaque">trabalha</span>
+                  <br />
+                  pela sua empresa.
+                </h1>
+                <p className="texto home-sub">
+                  Sites que trazem cliente para o WhatsApp, sistemas sob medida
+                  e produtos próprios em produção. Quem conversa com você é quem
+                  escreve o código.
+                </p>
+                <div className="hero-acoes">
+                  <a
+                    href={WHATSAPP_CONTATO}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="botao botao-ambar"
+                  >
+                    <span>Conversar no WhatsApp</span>
+                  </a>
+                  <a href="#produtos" className="botao botao-vazado">
+                    <span>Ver o que já está no ar</span>
+                  </a>
+                </div>
+              </div>
+
               <img
                 src="/khrawk.svg"
                 alt=""
                 aria-hidden="true"
-                className="hero-marca"
+                className="home-marca"
               />
-              <h1>
-                Desenvolvemos software
-                <br />
-                que entra
-                <br />
-                <span className="serifa">em operação.</span>
-              </h1>
             </div>
 
-            <div className="hero-corpo">
+            <dl className="numeros">
               <div>
-                <p className="texto">
-                  A Khrawk Labs é uma software house enxuta. Conduzimos o ciclo
-                  completo — modelagem de dados, API, interface e publicação —
-                  com <strong>uma única equipe responsável do início ao fim</strong>.
-                  Menos camadas entre o problema do cliente e quem escreve o
-                  código.
-                </p>
-                <div className="hero-acoes">
-                  <a href="#produtos" className="botao">
-                    <span>Conheça nosso trabalho</span>
-                  </a>
-                  <a href="#contato" className="botao botao-vazado">
-                    <span>Entrar em contato</span>
-                  </a>
-                </div>
+                <dt>2</dt>
+                <dd>projetos no ar, SOS Maringá em lançamento</dd>
               </div>
-
-              <dl className="ficha">
-                <div>
-                  <dt>Em operação</dt>
-                  <dd>Velo — SaaS para oficinas mecânicas</dd>
-                </div>
-                <div>
-                  <dt>Atuação</dt>
-                  <dd>Produtos próprios e desenvolvimento sob medida</dd>
-                </div>
-                <div>
-                  <dt>Entrega</dt>
-                  <dd>Do levantamento ao deploy, ponta a ponta</dd>
-                </div>
-              </dl>
-            </div>
+              <div>
+                <dt>R$ 1 mil+</dt>
+                <dd>em vendas da Bertalha Semijoias desde que o site entrou no ar</dd>
+              </div>
+              <div>
+                <dt>4 anos</dt>
+                <dd>de .NET em sistemas corporativos</dd>
+              </div>
+            </dl>
           </div>
         </header>
 
-        <div className="ticker" aria-hidden="true">
-          <div className="ticker-trilha">
-            {[0, 1].map((copia) => (
-              <ul className="ticker-grupo" key={copia}>
-                {STACK.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-
-        <section className="secao" id="produtos" style={{ borderTop: "none" }}>
+        <section className="secao" id="servicos">
           <div className="container">
             <div className="secao-topo" data-revelar>
               <div>
-                <p className="rotulo">No que estamos trabalhando</p>
+                <p className="rotulo">Para a sua empresa</p>
                 <h2>
-                  Uma amostra do que
-                  <br />
-                  <span className="serifa">construímos</span>.
+                  O que a gente <span className="serifa">faz</span>.
                 </h2>
               </div>
               <p className="texto">
-                Do que já roda com cliente ao que ainda está no papel. Não é
-                um catálogo: é o tipo de problema que resolvemos e o estágio
-                real de cada frente.
+                Três formas de começar. Todas com conversa no WhatsApp, proposta
+                por escrito e entrega publicada.
               </p>
             </div>
 
-            <div className="indice">
-              <Link to="/projetos/velo" className="indice-item" data-revelar>
-                <div className="indice-linha">
-                  <div className="indice-num">01</div>
-                  <div className="indice-nome">
-                    <h3>Velo</h3>
-                    <span className="indice-tag">SaaS · Oficinas mecânicas</span>
-                  </div>
-                  <p className="indice-desc">
-                    A operação completa de uma oficina em uma única tela: ordem
-                    de serviço, histórico do veículo, controle de caixa, fiado
-                    e assinatura recorrente. Arquitetura multi-tenant em .NET
-                    10 e PostgreSQL.
-                  </p>
-                  <div className="indice-fim">
-                    <span className="status status-operacao">Em operação</span>
-                    <span className="indice-seta">Ver →</span>
-                  </div>
+            <div className="servicos">
+              {SERVICOS.map((s) => (
+                <a
+                  key={s.num}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="servico"
+                  data-revelar
+                >
+                  <span className="servico-num">{s.num}</span>
+                  <h3>{s.titulo}</h3>
+                  <p>{s.texto}</p>
+                  <span className="servico-acao">{s.acao} →</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="secao" id="produtos">
+          <div className="container">
+            <div className="secao-topo" data-revelar>
+              <div>
+                <p className="rotulo">No ar</p>
+                <h2>
+                  O que já está <span className="serifa">funcionando</span>.
+                </h2>
+              </div>
+            </div>
+
+            <div className="vitrine">
+              <Link
+                to="/projetos/velo"
+                className="card card-grande"
+                data-revelar
+              >
+                <div className="card-topo">
+                  <span className="status status-operacao">Em operação</span>
+                  <span className="card-tag">SaaS · Oficinas mecânicas</span>
                 </div>
+                <h3>Velo</h3>
+                <p>
+                  A oficina inteira em uma tela: ordem de serviço, histórico do
+                  veículo por QR Code, caixa, fiado, agendamento e cobrança
+                  recorrente. Teste grátis de 15 dias.
+                </p>
+                <ul className="card-recursos">
+                  <li>Ordem de serviço e orçamento</li>
+                  <li>Histórico do carro por QR Code</li>
+                  <li>Caixa, fiado e relatórios</li>
+                  <li>Agendamento online</li>
+                  <li>Assinatura com cobrança automática</li>
+                  <li>Nota fiscal de serviço (NFS-e)</li>
+                </ul>
+                <ul className="card-lista">
+                  <li>Multi-tenant</li>
+                  <li>.NET 10</li>
+                  <li>PostgreSQL</li>
+                  <li>React</li>
+                </ul>
+                <span className="card-acao">Conhecer o Velo →</span>
               </Link>
 
               <Link
                 to="/projetos/sos-maringa"
-                className="indice-item"
+                className="card card-sos"
                 data-revelar
               >
-                <div className="indice-linha">
-                  <div className="indice-num">02</div>
-                  <div className="indice-nome">
-                    <h3>SOS Maringá</h3>
-                    <span className="indice-tag">App · Emergências na cidade</span>
-                  </div>
-                  <p className="indice-desc">
-                    App gratuito para emergências em Maringá: 192, 193, 190 e
-                    199 em um toque, alertas oficiais do INMET, pontos de
-                    atendimento no mapa e SOS para os seus contatos com a
-                    localização. Funciona sem internet.
-                  </p>
-                  <div className="indice-fim">
-                    <span className="status status-construcao">
-                      Em lançamento
-                    </span>
-                    <span className="indice-seta">Ver →</span>
-                  </div>
+                <div className="card-topo">
+                  <span className="status status-construcao">Em lançamento</span>
+                  <span className="card-tag">App · Maringá</span>
                 </div>
+                <h3>SOS Maringá</h3>
+                <p>
+                  Emergência em um toque, alerta de tempestade pelo radar e SOS
+                  com localização para 3 contatos. Gratuito e funciona sem
+                  internet.
+                </p>
+                <div className="card-telas" aria-hidden="true">
+                  <img src="/projetos/sos-maringa/inicio.webp" alt="" />
+                  <img src="/projetos/sos-maringa/avisos.webp" alt="" />
+                </div>
+                <span className="card-acao">Ver o app →</span>
               </Link>
 
               <a
                 href="https://bertalhajoias.pages.dev/"
                 target="_blank"
                 rel="noreferrer"
-                className="indice-item"
+                className="card"
                 data-revelar
               >
-                <div className="indice-linha">
-                  <div className="indice-num">03</div>
-                  <div className="indice-nome">
-                    <h3>Bertalha Semijoias</h3>
-                    <span className="indice-tag">Site · Vitrine e pedidos</span>
-                  </div>
-                  <p className="indice-desc">
-                    Vitrine enxuta para uma loja de semijoias: catálogo que a
-                    própria dona atualiza sem mexer em código, pedido que chega
-                    no WhatsApp já escrito e Pix com o valor preenchido. Simples
-                    de propósito — já está em produção e passou de R$ 1 mil em
-                    vendas.
-                  </p>
-                  <div className="indice-fim">
-                    <span className="status status-operacao">Em operação</span>
-                    <span className="indice-seta">Ver site →</span>
-                  </div>
+                <div className="card-topo">
+                  <span className="status status-operacao">Cliente</span>
+                  <span className="card-tag">Site · Loja de semijoias</span>
                 </div>
-              </a>
-
-              <a
-                href={WHATSAPP_MANUTENCAO}
-                target="_blank"
-                rel="noreferrer"
-                className="indice-item"
-                data-revelar
-              >
-                <div className="indice-linha">
-                  <div className="indice-num">04</div>
-                  <div className="indice-nome">
-                    <h3>Manutenção em Campo</h3>
-                    <span className="indice-tag">SaaS · Climatização · PMOC</span>
-                  </div>
-                  <p className="indice-desc">
-                    Estamos construindo isso junto com empresas de climatização
-                    de Maringá. O PMOC é obrigatório por lei e ninguém gosta de
-                    fazer: ordem de serviço, checklist, fotos e assinatura no
-                    celular do técnico, relatório e PMOC saindo prontos. Se você
-                    presta manutenção em campo, queremos conversar.
-                  </p>
-                  <div className="indice-fim">
-                    <span className="status status-validacao">
-                      Em validação
-                    </span>
-                    <span className="indice-seta">Quero conversar →</span>
-                  </div>
-                </div>
-              </a>
-
-              <Link to="/projetos/auduo" className="indice-item" data-revelar>
-                <div className="indice-linha">
-                  <div className="indice-num">05</div>
-                  <div className="indice-nome">
-                    <h3>AuDuo</h3>
-                    <span className="indice-tag">
-                      Laboratório · Mobile · Tempo real
-                    </span>
-                  </div>
-                  <p className="indice-desc">
-                    Projeto de laboratório: duas pessoas treinando juntas, cada
-                    uma ouvindo a própria música, e o volume abaixa nos dois
-                    aparelhos quando alguém fala. Áudio nativo, canal de voz em
-                    tempo real e React Native — o mesmo alcance técnico que
-                    levamos para projetos de cliente.
-                  </p>
-                  <div className="indice-fim">
-                    <span className="status status-construcao">
-                      Em construção
-                    </span>
-                    <span className="indice-seta">Ver →</span>
-                  </div>
-                </div>
-              </Link>
-
-              <a
-                href={WHATSAPP_ALUGUEL}
-                target="_blank"
-                rel="noreferrer"
-                className="indice-item"
-                data-revelar
-              >
-                <div className="indice-linha">
-                  <div className="indice-num">06</div>
-                  <div className="indice-nome">
-                    <h3>Gestão de Aluguel</h3>
-                    <span className="indice-tag">
-                      SaaS · Proprietários de imóveis
-                    </span>
-                  </div>
-                  <p className="indice-desc">
-                    Para quem tem de 2 a 15 imóveis e ainda controla o aluguel
-                    por planilha e WhatsApp: contrato, cobrança, lembrete de
-                    vencimento e prestação de contas em um só lugar. Pequeno
-                    demais para imobiliária, grande demais para planilha.
-                    Estamos ouvindo proprietários — se é o seu caso, queremos
-                    conversar.
-                  </p>
-                  <div className="indice-fim">
-                    <span className="status status-estudo">Em estudo</span>
-                    <span className="indice-seta">Quero conversar →</span>
-                  </div>
-                </div>
-              </a>
-
-              <div className="indice-item" data-revelar>
-                <div className="indice-linha">
-                  <div className="indice-num">07</div>
-                  <div className="indice-nome">
-                    <h3>PowerTrain</h3>
-                    <span className="indice-tag">App · Treino e progresso</span>
-                  </div>
-                  <p className="indice-desc">
-                    Para quem prefere montar o próprio treino em vez de seguir
-                    app engessado: plano por dia e grupo muscular, carga, séries
-                    e descanso, dieta manual e progresso com peso, medidas e
-                    fotos. Liberdade total, sem recurso básico atrás de
-                    paywall.
-                  </p>
-                  <div className="indice-fim">
-                    <span className="status status-estudo">Em estudo</span>
-                  </div>
-                </div>
-              </div>
-
-              <a
-                href={WHATSAPP_SOB_MEDIDA}
-                target="_blank"
-                rel="noreferrer"
-                className="indice-item"
-                data-revelar
-              >
-                <div className="indice-linha">
-                  <div className="indice-num">08</div>
-                  <div className="indice-nome">
-                    <h3>Sistemas sob medida</h3>
-                    <span className="indice-tag">Serviço · Para a sua empresa</span>
-                  </div>
-                  <p className="indice-desc">
-                    O mesmo ciclo que aplicamos nos produtos próprios, a serviço
-                    da sua operação: levantamento, modelagem, API, interface e
-                    publicação. Também fazemos landing pages e sites
-                    institucionais. Escopo e prazo definidos antes do início.
-                  </p>
-                  <div className="indice-fim">
-                    <span className="status status-servico">Sob demanda</span>
-                    <span className="indice-seta">Orçamento no WhatsApp →</span>
-                  </div>
-                </div>
+                <h3>Bertalha Semijoias</h3>
+                <p>
+                  Vitrine que a dona atualiza sozinha, pedido que chega pronto
+                  no WhatsApp e Pix com valor preenchido. Passou de R$ 1 mil em
+                  vendas.
+                </p>
+                <span className="card-acao">Ver o site →</span>
               </a>
             </div>
           </div>
         </section>
 
-        <section className="secao" id="empresa">
-          <div className="container sobre">
-            <div className="sobre-texto" data-revelar>
-              <p className="rotulo" style={{ marginBottom: 20 }}>
-                A empresa
-              </p>
+        <section className="secao piloto" id="piloto">
+          <div className="container piloto-grade" data-revelar>
+            <div>
+              <p className="rotulo">Piloto aberto · Climatização</p>
               <h2>
-                Equipe enxuta,
-                <br />
-                sem <span className="serifa">intermediários</span>.
+                Você faz PMOC? <span className="serifa">Vamos construir junto.</span>
               </h2>
-              <p className="texto" style={{ marginTop: 28 }}>
-                A Khrawk Labs nasceu de uma convicção simples: software de
-                qualidade não deveria ser privilégio de empresa grande.
-                Oficinas, prestadoras de serviço e comércios locais merecem a
-                mesma qualidade de ferramenta que uma empresa de tecnologia usa
-                internamente.
-              </p>
-              <p className="texto">
-                Na prática, isso significa decisão rápida, arquitetura enxuta e
-                responsabilidade de ponta a ponta. Quem compreende o problema é
-                quem escreve o código e quem responde quando algo falha.
-              </p>
             </div>
-
-            <ul className="sobre-lista" data-revelar>
-              <li>Quem projeta é quem entrega</li>
-              <li>Arquitetura simples por decisão, não por omissão</li>
-              <li>Software em produção vale mais que apresentação</li>
-              <li>Escopo definido e prazo realista</li>
-            </ul>
+            <div>
+              <p className="texto">
+                QR Code no equipamento, checklist com foto e assinatura no
+                celular do técnico, relatório e PMOC saindo prontos. Procuramos
+                empresas de climatização de Maringá para o piloto.
+              </p>
+              <a
+                href={WHATSAPP_MANUTENCAO}
+                target="_blank"
+                rel="noreferrer"
+                className="botao botao-ambar"
+              >
+                <span>Quero participar do piloto</span>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -386,11 +270,9 @@ export default function App() {
           <div className="container">
             <div className="secao-topo" data-revelar>
               <div>
-                <p className="rotulo">Como trabalhamos</p>
+                <p className="rotulo">Como funciona</p>
                 <h2>
-                  Três princípios que orientam
-                  <br />
-                  cada <span className="serifa">entrega</span>.
+                  Do primeiro oi ao <span className="serifa">sistema no ar</span>.
                 </h2>
               </div>
             </div>
@@ -398,28 +280,26 @@ export default function App() {
             <div className="principios">
               <article className="principio" data-revelar>
                 <p className="principio-num">01</p>
-                <h3>Em produção, não em apresentação</h3>
+                <h3>Conversa</h3>
                 <p>
-                  Entregamos software na mão do usuário. Publicamos cedo e
-                  evoluímos sobre uso real, não sobre suposição.
+                  Você explica o problema no WhatsApp ou numa chamada de 20
+                  minutos. Sem formulário longo.
                 </p>
               </article>
-
               <article className="principio" data-revelar>
                 <p className="principio-num">02</p>
-                <h3>A mesma equipe do início ao fim</h3>
+                <h3>Proposta</h3>
                 <p>
-                  Sem repasses nem ruído entre etapas. Quem levanta o problema
-                  escreve o código e executa o deploy.
+                  Escopo, preço e prazo por escrito. Você sabe exatamente o que
+                  vai receber antes de pagar.
                 </p>
               </article>
-
               <article className="principio" data-revelar>
                 <p className="principio-num">03</p>
-                <h3>Simplicidade que sustenta o crescimento</h3>
+                <h3>No ar</h3>
                 <p>
-                  Sem complexidade desnecessária. Arquitetura enxuta, que escala
-                  sem acumular camadas de abstração.
+                  Entrega publicada e funcionando, com suporte direto com quem
+                  desenvolveu.
                 </p>
               </article>
             </div>
@@ -444,7 +324,7 @@ export default function App() {
                 href={WHATSAPP_CONTATO}
                 target="_blank"
                 rel="noreferrer"
-                className="botao"
+                className="botao botao-ambar"
               >
                 <span>Conversar no WhatsApp</span>
               </a>
@@ -455,10 +335,7 @@ export default function App() {
 
             <div className="contato-canais" style={{ marginTop: 32 }}>
               <span style={{ color: "var(--osso-45)" }}>
-                Maringá · Paraná · Brasil
-              </span>
-              <span style={{ color: "var(--osso-45)" }}>
-                Atendimento em todo o Brasil
+                Maringá · Paraná · Atendimento em todo o Brasil
               </span>
             </div>
           </div>
